@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candix | Healthy Cake Premix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="logo" href="#">Can<span>dix</span></a>
+    <div class="nav-links">
+      <a href="#products">Premixes</a>
+      <a href="#ingredients">Our Ingredients</a>
+      <a href="#recipes">Recipes</a>
+    </div>
+    <a class="button button-green" href="#products">Shop Now</a>
+    <a class="button button-green" href="#contact">Contact Us</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="tag">Nourishing goodness in every bite</div>
+        <h1>Healthy baking, made wonderfully easy.</h1>
+        <p>Delicious cake premixes made with thoughtfully chosen ingredients—so you can enjoy homemade treats without compromising on goodness.</p>
+        <div class="hero-buttons">
+          <a class="button button-green" href="#products">Explore Premixes</a>
+          <a class="button button-outline" href="#ingredients">Why Candix?</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <!-- <div class="leaf one"></div>
+        <div class="leaf two"></div> -->
+        <img src="../img/premix.png" alt="Healthy cake premix">
+      </div>
+    </section>
+
+    <div class="benefits">
+      <div class="benefit-grid">
+        <div><strong>🌾 Better grains</strong><span>Made with wholesome flours</span></div>
+        <div><strong>🍯 Naturally sweet</strong><span>No unnecessary refined sugar</span></div>
+        <div><strong>🌿 Clean ingredients</strong><span>No artificial preservatives</span></div>
+        <div><strong>🧁 Easy to bake</strong><span>Fresh cake in a few simple steps</span></div>
+      </div>
+    </div>
+
+    <section id="products">
+      <div class="container">
+        <div class="section-heading">
+          <h2>One mix, many happy bakes</h2>
+          <p>Simple premixes for everyday baking, celebration cakes, and guilt-free cravings.</p>
+        </div>
+		<div class="product-slider">
+		  <div class="product-track" id="productTrack">
+		
+		    <article class="product-card">
+		      <img src="../img/candix premix.jpeg"
+		           alt="Candix Banana Blend Chocolate Bakery Premix">
+		
+		      <div class="product-info">
+		        <div class="tag">250 g pack</div>
+		        <div class="tag">500 g pack</div>
+		        <div class="tag">1000 g pack</div>
+		        <h3>Banana Blend Chocolate</h3>
+		        <span class="pill">Standered</span>
+		        <span class="pill">Classic</span>
+		        <span class="pill">Premium</span>
+		
+		        <p>
+		          A premium bakery premix created for perfect baking. Just add
+		          the required ingredients, cook or bake, and enjoy your
+		          homemade creation.
+		        </p>
+		
+		        <span class="pill">Made with real banana</span>
+		        <span class="pill">Healthy product</span>
+		        <span class="pill">6–8 servings</span>
+		
+		        <p><strong>Price: ₹ 499</strong></p>
+		        <a class="button button-green" href="#contact">Buy this premix</a>
+		      </div>
+		    </article>
+		
+		    <article class="product-card">
+		      <img src="../img/candix premix.jpeg"
+		           alt="Candix upcoming bakery premix">
+		
+		      <div class="product-info">
+		        <div class="tag">Coming soon</div>
+		        <h3>Your Next Premix</h3>
+		
+		        <p>Add your next Candix product flavour and product details here.</p>
+		
+		        <span class="pill">Natural taste</span>
+		        <span class="pill">Easy to make</span>
+		
+		        <p><strong>Price: ₹ ___</strong></p>
+		        <a class="button button-green" href="#recipes">Coming soon</a>
+		      </div>
+		    </article>
+		
+		    <article class="product-card">
+		      <img src="../img/candix premix.jpeg"
+		           alt="Candix upcoming bakery premix">
+		
+		      <div class="product-info">
+		        <div class="tag">Coming soon</div>
+		        <h3>Your Next Premix</h3>
+		
+		        <p>Use this card for another healthy cake or cookie premix.</p>
+		
+		        <span class="pill">No preservatives</span>
+		        <span class="pill">Homemade taste</span>
+		
+		        <p><strong>Price: ₹ ___</strong></p>
+		        <a class="button button-green" href="#recipes">Coming soon</a>
+		      </div>
+		    </article>
+		
+		  </div>
+		
+		  <div class="slider-controls">
+		    <button class="slider-button" type="button"
+		            onclick="moveProducts(-1)">←</button>
+		
+		    <span class="slider-counter" id="sliderCounter">1 / 3</span>
+		
+		    <button class="slider-button" type="button"
+		            onclick="moveProducts(1)">→</button>
+		  </div>
+		</div>
+      </div>
+    </section>
+
+    <section class="ingredients" id="ingredients">
+      <div class="container ingredient-layout">
+      <img class="story-photo" src="../img/candix premix.jpeg" alt="Candix healthy bakery premix">
+        <!-- <img src="https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?auto=format&fit=crop&w=900&q=80" alt="Natural baking ingredients"> -->
+        <div>
+          <div class="tag">Bake with natural</div>
+          <h2>Goodness you can see in every bake.</h2>
+          <p>Designed for families who love familiar, homemade flavour and want a simpler path to baking delicious treats.</p>
+          <ul class="checks">
+            <!-- EDIT BENEFITS: Update these only with claims supported by your product. -->
+          <li>Made with real banana</li>
+          <li>No additional colours and flavours</li>
+          <li>No preservatives</li>
+          <li>Authentic homemade taste</li>
+          <li>Easy to make</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="recipes">
+      <div class="container">
+        <div class="cta">
+          <h2>A good day starts with a good bake.</h2>
+          <p>Bring home a healthier way to celebrate every little moment.</p>
+          <a class="button" href="#products">Choose Your Premix</a>
+        </div>
+      </div>
+    </section>
+    
+    <section id="contact" class="contact-section">
+	  <div class="container">
+	    <div class="contact-box">
+	      <div class="contact-content">
+	        <div class="tag">We would love to hear from you</div>
+	        <h2>Contact us</h2>
+	        <p>
+	          Have a question about Candix premixes, bulk orders, or becoming
+	          a retailer? Send us a message and we will get back to you.
+	        </p>
+	
+	        <!-- EDIT: Add your real contact details -->
+	        <div class="contact-details">
+	          <a href="https://wa.me/919000000000">💬 WhatsApp: +91 90000 00000</a>
+	          <a href="mailto:hello@candix.com">✉️ hello@candix.com</a>
+	          <a href="https://instagram.com/your_instagram">📷 @your_instagram</a>
+	        </div>
+	      </div>
+	
+	      <div class="contact-action">
+	        <!-- EDIT: Replace WhatsApp number -->
+	        <a class="button contact-button"
+	           href="https://wa.me/(+91)9903126698?text=Hello%20Candix%2C%20I%20want%20to%20know%20more%20about%20your%20premixes.">
+	          Connect on WhatsApp
+	        </a>
+	      </div>
+	    </div>
+	  </div>
+	</section>
+  </main>
+
+  <footer>© 2026 SK international. Made with goodness.</footer>
+  <script>
+	  let activeProduct = 0;
+	
+	  function moveProducts(direction) {
+	    const track = document.getElementById("productTrack");
+	    const cards = track.querySelectorAll(".product-card");
+	
+	    activeProduct =
+	      (activeProduct + direction + cards.length) % cards.length;
+	
+	    track.scrollTo({
+	      left: activeProduct * track.clientWidth,
+	      behavior: "smooth"
+	    });
+	
+	    document.getElementById("sliderCounter").textContent =
+	      `${activeProduct + 1} / ${cards.length}`;
+	  }
+	</script>
+</body>
+</html>
