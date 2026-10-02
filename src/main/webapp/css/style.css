@@ -89,7 +89,7 @@
     
 	/* Top green information banner */
 	.top-banner {
-	  min-height: 30px;
+	  min-height: 20px;
 	  padding: 7px 18px;
 	  display: flex;
 	  align-items: center;
@@ -199,16 +199,6 @@
       padding: 8px;
     }
 
-    .leaf {
-      position: absolute;
-      background: var(--sage);
-      border-radius: 100% 0 100% 0;
-      width: 90px;
-      height: 50px;
-    }
-
-    .leaf.one { top: 35px; left: 25px; transform: rotate(-30deg); }
-    .leaf.two { top: 110px; right: 20px; transform: rotate(130deg); }
 
     .benefits {
       background: var(--green);
@@ -263,7 +253,7 @@
 
     .section-heading {
       text-align: center;
-      max-width: 620px;
+      max-width: 650px;
       margin: 0 auto 42px;
     }
 
@@ -277,7 +267,7 @@
 
 	/* PRODUCT SLIDER: one wide product card per slide, matching the selected design. */
 	.product-slider { position: relative; }
-	.product-track { display: flex; overflow-x: auto; padding: 4px 3px 18px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+	.product-track { display: flex; overflow-x: auto; padding: 4px 10px 18px; scroll-snap-type: x mandatory; scrollbar-width: none; }
 	.product-track::-webkit-scrollbar { display: none; }
 	.product-card { background: #fff; flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: .8fr 1.2fr; border-radius: 24px; overflow: hidden; /*box-shadow: 0 12px 35px #35231714*/ }
 	.product-card img { width: 100%; height: 100%; min-height: 365px; object-fit: fill; object-position: center; background: var(--cream); padding: 0 px; }
@@ -285,25 +275,126 @@
 	.product-info h3 { margin: 10px 0; color: var(--cocoa); font-size: 34px; }
 	.product-info p { line-height: 1.7; }
 	.pill { display: inline-block; border-radius: 50px; padding: 7px 12px; background: #edf2dd; color: var(--forest); font-weight: 700; font-size: 12px; margin: 4px 4px 0 0; }
-	.slider-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; }
-	.slider-button { border: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--forest); color: var(--gold); cursor: pointer; font-size: 22px; font-weight: 700; }
-	.slider-counter { min-width: 50px; color: var(--forest); text-align: center; font-size: 14px; font-weight: 700; }    .ingredients {
+	.slider-controls {
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	    gap: 28px;
+	    margin: 0 0 30px 0;
+	}
+	
+	.slider-button {
+	    width: 42px;
+	    height: 42px;
+	
+	    border: none;
+	    background: transparent;
+	
+	    font-size: 28px;
+	    line-height: 1;
+	
+	    color: #333;
+	    cursor: pointer;
+	
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	
+	    transition: transform 0.2s ease,
+	                color 0.2s ease;
+	}
+	
+	.slider-button:hover {
+	    color: #386b48;
+	    transform: scale(1.1);
+	}
+	
+	.slider-indicator {
+	    width: 10px;
+	    height: 10px;
+	
+	    border-radius: 50%;
+	
+	    background: #386b48;
+	
+	    display: block;
+	}
+	
+	.ingredients {
 	      background: #eee7d9;
 	    }
 
+
+	.product-image-preview {
+	    width: 100%;
+	    height: 100%;
+	    min-height: 365px;
+	    overflow: hidden;
+	    line-height: 0;
+	}
+	
+	.product-image-preview img {
+	    width: 100%;
+	    height: 100%;
+	    min-height: 365px;
+	    object-fit: fill;
+	    object-position: center;
+	    background: var(--cream);
+	    padding: 0;
+	    transition: opacity 0.4s ease-in-out;
+	}		    
+	
+	
     .ingredient-layout {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 65px;
       align-items: center;
     }
+    
+	.story-slideshow {
+	    position: relative;
+	    width: 100%;
+	    height: 650px;
+	    overflow: hidden;
+	    border-radius: 24px;
+	}
+	
+	/* Permanent first image */
+	.story-base {
+	    position: absolute;
+	    inset: 0;
+	    width: 100%;
+	    height: 100%;
+	    object-fit: cover;
+	    z-index: 1;
+	    display: block;
+	}
+	
+	/* Images that appear over the base */
+	.story-slide {
+	    position: absolute;
+	    inset: 0;
+	    width: 100%;
+	    height: 100%;
+	    object-fit: cover;
+	    z-index: 2;
+	    opacity: 0;
+	    transition: opacity 1.5s ease-in-out;
+	    display: block;
+	}
+	
+	.story-slide.active {
+	    opacity: 1;
+	}
 
-    .ingredient-layout img {
-      width: 100%;
-      min-height: 360px;
-      object-fit: cover;
-      border-radius: 28px;
-    }
+
+	/*.story-slideshow img {
+	    width: 100%;
+	    height: 100%;
+	    object-fit: cover;
+	    
+	}*/    
 
     .ingredient-layout h2 {
       color: var(--brown);
@@ -1146,7 +1237,7 @@
 
     font-family: Georgia, "Times New Roman", serif;
 
-    font-size: 42px;
+    font-size: 45px;
     line-height: 1.15;
 
     font-weight: 700;
@@ -1157,6 +1248,7 @@
     color: #1c4e2b;
 
     font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
 
     font-weight: 400;
 }
@@ -1312,9 +1404,9 @@
     width: 100%;
     height: 100%;
 
-    min-height: 420px;
+    max-height: 550px;
 
-    object-fit: cover;
+    object-fit: fill;
 
     display: block;
 }
@@ -1597,9 +1689,8 @@
 .brand-watermark {
     position: absolute;
 
-    right: -600px;
-    bottom: -700px;
-    padding: 20px 20px 0 0; 
+    right: 40px;
+    bottom: 110px; 
 
     z-index: 1;
 
@@ -1608,7 +1699,7 @@
 
     font-family: Georgia, "Times New Roman", serif;
 
-    font-size: 5px;
+    font-size: 35px;
     font-weight: 700;
     line-height: 0.9;
 
@@ -1618,12 +1709,21 @@
     user-select: none;
 }
 
+.brand-watermark img {
+    width: 500px;
+    height: 500px;
+
+    object-fit: contain;
+
+    display: block;
+}
+
 .brand-watermark span {
     display: block;
 
     margin-left: 35px;
 
-    font-size: 5px;
+    font-size: 35px;
     font-style: italic;
 }
 /* =========================================================
@@ -1840,6 +1940,7 @@
     position: relative;
 
     width: 100%;
+    max-height: 220px;
 
     aspect-ratio: 0.72;
 
@@ -1859,7 +1960,7 @@
 
     display: block;
 
-    object-fit: cover;
+    object-fit: fill;
 
     transition:
         transform 0.4s ease,
@@ -1994,6 +2095,261 @@
 
     .licenses-header h2 {
         font-size: 30px;
+    }
+
+}
+
+/* =========================
+   RECIPES SECTION
+========================= */
+
+.recipes-section {
+    background: var(--cream);
+    padding: 50px 10% 70px;
+}
+
+
+/* Heading */
+
+.recipes-heading {
+    max-width: 760px;
+    margin: 0 auto 65px;
+    text-align: center;
+}
+
+.recipes-heading .button {
+    display: inline-block;
+    border-radius: 50px;
+    background: #e7f0dc;
+    color: var(--forest);
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 20px;
+}
+
+.recipes-heading h2 {
+    margin: 0;
+    color: var(--cocoa);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 52px;
+    line-height: 1.08;
+}
+
+.recipes-heading p {
+    max-width: 800px;
+    margin: 22px auto 0;
+    color: #493b34;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+
+/* Grid */
+
+.recipes-grid {
+    max-width: 1250px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+
+/* Recipe card */
+
+.recipe-card {
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 45px rgba(53, 35, 23, 0.12);
+}
+
+
+/* Image */
+
+.recipe-image {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    background: var(--cream);
+}
+
+.recipe-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.recipe-card:hover .recipe-image img {
+    transform: scale(1.05);
+}
+
+
+/* Content */
+
+.recipe-content {
+    padding: 30px;
+}
+
+.recipe-type {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--forest);
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.recipe-content h3 {
+    margin: 0 0 12px;
+    color: var(--cocoa);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    line-height: 1.15;
+}
+
+.recipe-description {
+    margin: 0 0 25px;
+    color: #554943;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* Ingredients */
+
+.recipe-ingredients {
+    padding-top: 20px;
+    border-top: 1px solid #e9e1d5;
+}
+
+.recipe-ingredients h4 {
+    margin: 0 0 12px;
+    color: var(--cocoa);
+    font-size: 14px;
+}
+
+.recipe-ingredients ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.recipe-ingredients li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+    color: #554943;
+    font-size: 14px;
+}
+
+.recipe-ingredients li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--forest);
+    font-weight: bold;
+}
+
+
+/* Premix link */
+
+/*.recipe-premix-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: 25px;
+    padding: 14px 17px;
+
+    border-radius: 12px;
+
+    background: #edf2e4;
+    color: var(--forest);
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.recipe-premix-link span {
+    font-size: 18px;
+    transition: transform 0.25s ease;
+}
+
+.recipe-premix-link:hover {
+    background: var(--forest);
+    color: #fff;
+}
+
+.recipe-premix-link:hover span {
+    transform: translate(3px, -3px);
+}*/
+
+.recipe-ingredient-link {
+    color: var(--cocoa);
+    text-decoration: none;
+    border-bottom: 1px solid #49372f;
+    text-underline-offset: 3px;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.recipe-ingredient-link:hover {
+    color: #386B48;
+    border-bottom-color: #386B48;
+}
+
+.recipe-ingredient-link span {
+    margin-left: 4px;
+}
+
+@media (max-width: 900px) {
+
+    .recipes-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .recipes-heading h2 {
+        font-size: 44px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .recipes-section {
+        padding: 75px 5%;
+    }
+
+    .recipes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recipes-heading h2 {
+        font-size: 38px;
+    }
+
+    .recipe-image {
+        height: 260px;
     }
 
 }

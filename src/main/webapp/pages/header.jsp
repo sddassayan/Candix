@@ -26,7 +26,7 @@
       <a href="#ingredients">Our Ingredients</a>
       <a href="#about">About</a>
       <a href="#about">Contact Us</a>
-      <a href="#export">Get Export Code</a>
+      <a href="#export">Get Export Quote</a>
     </div>
 
     <div class="nav-actions">
