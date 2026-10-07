@@ -1081,7 +1081,8 @@
     }
 
     .batch-selector {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, 1fr);
+        flex-wrap: nowrap;
     }
 
     .batch-option {
@@ -1562,6 +1563,647 @@
 
     .contact-popup-box .contact-box {
         padding: 28px 20px;
+    }
+
+}
+
+/* =========================================================
+   ADDITIONAL RESPONSIVE OVERRIDES
+   Existing product styles and comments remain unchanged.
+========================================================= */
+
+html {
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.product-page {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.product-detail-hero > * {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   LARGE LAPTOP / SMALL DESKTOP
+========================================================= */
+
+@media (max-width: 1200px) {
+
+    .product-detail-hero {
+        width: 94%;
+        gap: 28px;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .product-main-image {
+        height: 500px;
+    }
+
+    .product-detail-info h1 {
+        font-size: clamp(36px, 4.5vw, 52px);
+    }
+
+    .nutrition-container {
+        width: 94%;
+        gap: 45px;
+    }
+
+    .kitchen-helper {
+        padding: 35px;
+    }
+
+}
+
+
+/* =========================================================
+   TABLET / SMALL LAPTOP
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .product-detail-hero {
+        width: 92%;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 45px 0;
+    }
+
+    .product-main-image {
+        width: 100%;
+        height: min(520px, 70vw);
+        min-height: 360px;
+    }
+
+    .product-detail-info {
+        width: 100%;
+    }
+
+    .product-detail-info h1 {
+        font-size: clamp(36px, 6vw, 50px);
+        line-height: 1.05;
+    }
+
+    .product-short-description {
+        font-size: 16px;
+    }
+
+    .product-actions {
+        width: 100%;
+    }
+
+    .product-thumbnails {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        justify-content: flex-start;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .product-thumbnails::-webkit-scrollbar {
+        display: none;
+    }
+
+    .product-thumbnail {
+        flex: 0 0 88px;
+        width: 88px;
+        height: 92px;
+    }
+
+    .description-content {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    .nutrition-container {
+        width: 92%;
+    }
+
+    .nutrition-table {
+        width: 100%;
+    }
+
+    .baking-steps {
+        width: 92%;
+    }
+
+}
+
+
+/* =========================================================
+   TABLET / LARGE MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .product-detail-hero {
+        width: 92%;
+        padding-top: 30px;
+        padding-bottom: 45px;
+    }
+
+    .product-main-image {
+        height: 72vw;
+        min-height: 330px;
+        max-height: 500px;
+        border-radius: 20px;
+    }
+
+    .product-main-image img,
+    .product-main-image video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .product-thumbnails {
+        margin-top: 12px;
+        padding: 8px 4px 0;
+        gap: 8px;
+    }
+
+    .product-thumbnail {
+        flex-basis: 82px;
+        width: 82px;
+        height: 86px;
+    }
+
+    .product-label {
+        font-size: 11px;
+    }
+
+    .product-detail-info h1 {
+        font-size: clamp(34px, 7vw, 46px);
+    }
+
+    .product-short-description {
+        font-size: 15px;
+        line-height: 1.65;
+    }
+
+    .product-detail-tags {
+        gap: 7px;
+        margin: 20px 0;
+    }
+
+    .product-detail-tags span {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    .product-price strong {
+        font-size: 27px;
+    }
+
+    .product-actions {
+        gap: 10px;
+    }
+
+    .product-description {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .description-content {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .description-content h2 {
+        font-size: 22px;
+    }
+
+    .description-content p {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .gallery-popup {
+        padding: 20px;
+    }
+
+    .gallery-popup-content {
+        width: 94vw;
+        height: 78vh;
+    }
+
+    .gallery-popup-close {
+        top: 15px;
+        right: 15px;
+        width: 42px;
+        height: 42px;
+        font-size: 27px;
+    }
+
+    .gallery-popup-prev,
+    .gallery-popup-next {
+        width: 44px;
+        height: 44px;
+        font-size: 21px;
+    }
+
+    .gallery-popup-prev {
+        left: 12px;
+    }
+
+    .gallery-popup-next {
+        right: 12px;
+    }
+
+    .gallery-popup-counter {
+        bottom: 15px;
+        font-size: 12px;
+    }
+
+    .image-popup {
+        padding: 18px;
+    }
+
+    .image-popup-content {
+        max-width: 94vw;
+        max-height: 82vh;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .product-detail-hero {
+        width: calc(100% - 32px);
+        gap: 25px;
+        padding-top: 25px;
+        padding-bottom: 35px;
+    }
+
+    .product-main-image {
+        height: 110vw;
+        min-height: 300px;
+        max-height: 500px;
+        border-radius: 18px;
+        padding: 6px;
+    }
+
+    .product-main-image img,
+    .product-main-image video {
+        object-fit: contain;
+    }
+
+    .product-thumbnails {
+        padding: 6px 2px 0;
+        gap: 7px;
+    }
+
+    .product-thumbnail {
+        flex-basis: 72px;
+        width: 72px;
+        height: 76px;
+        border-radius: 10px;
+    }
+
+    .product-detail-info h1 {
+        font-size: clamp(31px, 9vw, 40px);
+        margin-top: 8px;
+        margin-bottom: 12px;
+    }
+
+    .product-short-description {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .product-detail-tags {
+        margin: 18px 0;
+    }
+
+    .product-detail-tags span {
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+
+    .product-price strong {
+        font-size: 25px;
+    }
+
+    .product-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .product-actions .button,
+    .product-actions a,
+    .product-actions button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .product-description {
+        margin-top: 5px;
+        padding: 35px 0;
+    }
+
+    .description-content {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .description-content h2 {
+        font-size: 21px;
+        line-height: 1.25;
+    }
+
+    .description-content p {
+        font-size: 14px;
+        line-height: 1.75;
+        margin-bottom: 25px;
+    }
+
+    .description-content ul,
+    .description-content ol {
+        font-size: 14px;
+        line-height: 1.8;
+        padding-left: 20px;
+    }
+
+    .nutrition-section {
+        padding-top: 55px;
+        padding-bottom: 40px;
+    }
+
+    .nutrition-container {
+        width: 92%;
+        gap: 35px;
+    }
+
+    .nutrition-info h2 {
+        font-size: 30px;
+    }
+
+    .nutrition-info h2 em {
+        font-size: 27px;
+    }
+
+    .nutrition-intro {
+        font-size: 14px;
+    }
+
+    .nutrition-table {
+        border-radius: 14px;
+    }
+
+    .nutrition-table-header {
+        padding: 13px 14px;
+        font-size: 10px;
+    }
+
+    .nutrition-row {
+        min-height: 50px;
+        padding: 0 14px;
+        font-size: 12px;
+        gap: 12px;
+    }
+
+    .nutrition-row strong {
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .nutrition-footer {
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    .kitchen-helper {
+        padding: 22px 18px;
+        border-radius: 20px;
+    }
+
+    .helper-eyebrow {
+        font-size: 11px;
+    }
+
+    .kitchen-helper h2 {
+        font-size: 25px;
+    }
+
+    .helper-description {
+        font-size: 13px;
+    }
+
+    .batch-selector {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+    }
+
+    .batch-option {
+        padding: 10px;
+    }
+
+    .ingredient-card {
+        padding: 8px 14px;
+        margin-top: 22px;
+    }
+
+    .ingredient-row {
+        min-height: auto;
+        padding: 10px 0;
+    }
+
+    .ingredient-row strong {
+        white-space: normal;
+    }
+
+    .helper-footer {
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .baking-method {
+        padding-top: 55px;
+        padding-bottom: 60px;
+    }
+
+    .baking-header {
+        width: 90%;
+    }
+
+    .baking-header h2 {
+        font-size: 32px;
+    }
+
+    .baking-header p {
+        font-size: 14px;
+    }
+
+    .baking-steps {
+        width: 90%;
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .baking-step {
+        min-height: 250px;
+        padding: 22px;
+        padding-top: 90px;
+    }
+
+    .baking-step h3 {
+        font-size: 18px;
+    }
+
+    .baking-step p {
+        font-size: 14px;
+    }
+
+    .step-number {
+        width: 34px;
+        height: 34px;
+        top: 17px;
+        left: 17px;
+        font-size: 13px;
+    }
+
+    .step-icon {
+        --icon-size: 65px;
+        top: 14px;
+        right: 17px;
+    }
+
+    .contact-popup-box {
+        width: calc(100% - 20px);
+        max-height: 92vh;
+        border-radius: 16px;
+    }
+
+    .contact-popup-box .contact-box {
+        padding: 28px 20px;
+    }
+
+    .contact-popup-close {
+        top: 10px;
+        right: 10px;
+        width: 36px;
+        height: 36px;
+        font-size: 25px;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+
+    .product-detail-hero {
+        width: calc(100% - 24px);
+    }
+
+    .product-main-image {
+        height: 112vw;
+        min-height: 285px;
+    }
+
+    .product-thumbnail {
+        flex-basis: 66px;
+        width: 66px;
+        height: 70px;
+    }
+
+    .product-detail-info h1 {
+        font-size: 30px;
+    }
+
+    .product-detail-tags span {
+        font-size: 10px;
+        padding: 6px 9px;
+    }
+
+    .product-price strong {
+        font-size: 23px;
+    }
+
+    .description-content {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .nutrition-container {
+        width: 90%;
+    }
+
+    .nutrition-table-header {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .nutrition-row {
+        padding-left: 11px;
+        padding-right: 11px;
+        gap: 8px;
+    }
+
+    .nutrition-row strong {
+        font-size: 10px;
+    }
+
+    .kitchen-helper {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .product-main-image {
+        height: 115vw;
+        min-height: 270px;
+    }
+
+    .product-detail-info h1 {
+        font-size: 28px;
+    }
+
+    .product-short-description {
+        font-size: 13px;
+    }
+
+    .product-thumbnail {
+        flex-basis: 60px;
+        width: 60px;
+        height: 64px;
+    }
+
+    .nutrition-row {
+        font-size: 11px;
+    }
+
+    .nutrition-row strong {
+        font-size: 9px;
+    }
+
+    .kitchen-helper h2 {
+        font-size: 23px;
     }
 
 }
